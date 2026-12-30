@@ -1,0 +1,12 @@
+data/
+results/
+.venv/
+__pycache__/
+*.xls*
+*.csv
+*.tsv
+*.parquet
+*.sav
+*.dta
+*.log
+.env
