@@ -72,8 +72,6 @@ def read_data(src):
     if 'patient_id' in d:
         if d.patient_id.isna().any() or d.patient_id.duplicated().any():
             raise ValueError('患者编号缺失或重复，需按患者划分后再做分析')
-    else:
-        print('缺少 patient_id，暂按每行独立处理。')
     label=pd.cut(d.age,[21,40,50,60,70],right=False,labels=False)+1
     if not label.eq(d.age_label).all():
         raise ValueError('请核对年龄范围与 age_label 标签 1–4')
